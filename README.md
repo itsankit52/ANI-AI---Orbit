@@ -1,0 +1,96 @@
+# ANI AI Assistant v2.0
+
+### Your Intelligent AI-Powered Personal Assistant
+
+## About
+
+ANI AI Assistant v2.0 is an AI-powered chatbot designed to make everyday interactions with artificial intelligence simple, intuitive, and productive.
+
+It allows users to ask questions, explore ideas, solve problems, learn new concepts, and get assistance with various tasks through natural language conversations.
+
+With an intuitive interface and real-time AI responses, ANI provides a smooth conversational experience for both everyday users and developers.
+
+## What ANI AI Can Do
+
+### 1. Intelligent Conversations
+
+- Answer questions across a wide range of topics.
+- Understand natural language queries.
+- Maintain context throughout conversations.
+- Handle follow-up questions.
+- Provide clear and relevant explanations.
+
+### 2. Programming Assistance
+
+- Explain programming concepts.
+- Generate code in different programming languages.
+- Debug and troubleshoot code.
+- Help understand errors and exceptions.
+- Explain algorithms and data structures.
+- Assist with web development and software engineering.
+
+### 3. Learning and Education
+
+- Explain complex topics in simple language.
+- Help with mathematics and logical reasoning.
+- Provide step-by-step explanations.
+- Summarize educational content.
+- Assist with technical interview preparation.
+
+### 4. Writing and Productivity
+
+- Generate content and ideas.
+- Improve and rewrite text.
+- Summarize information.
+- Help with emails and professional writing.
+- Assist with brainstorming and problem-solving.
+
+### 5. Smart Chat Experience
+
+- Create and manage multiple conversations.
+- Access previous chat history.
+- Search conversations.
+- Rename and delete conversations.
+- Generate responses in real time.
+- Stop or regenerate AI responses.
+- Copy messages and code snippets.
+
+## Key Features
+
+- **AI-Powered Responses:** Get intelligent answers to a variety of questions.
+- **Real-Time Streaming:** Watch responses appear as they are generated.
+- **Context-Aware Conversations:** Ask follow-up questions without repeatedly explaining the context.
+- **Chat History:** Access and manage previous conversations.
+- **Markdown Support:** View structured answers with headings, lists, tables, and formatted text.
+- **Code Highlighting:** Read programming code with syntax highlighting.
+- **Dark and Light Mode:** Switch between themes according to your preference.
+- **Responsive Interface:** Use ANI across desktop, tablet, and mobile devices.
+- **Collapsible Sidebar:** Access chat history and navigation through a convenient sidebar.
+
+## Technology Stack
+
+- React.js
+- JavaScript
+- Vite
+- CSS
+- Node.js
+- Express.js
+- Server-Sent Events (SSE)
+
+## Project Vision
+
+The goal of ANI AI Assistant is to provide a simple, accessible, and efficient AI-powered platform where users can learn, develop, explore ideas, and solve everyday problems through intelligent conversations.
+
+## Author
+
+**Ankit Thakur**
+
+B.Tech Computer Science and Engineering Student
+
+- Portfolio: https://ankit5.netlify.app/
+
+---
+
+**ANI AI Assistant v2.0**
+
+*Think Smarter. Learn Faster. Build Better.*
