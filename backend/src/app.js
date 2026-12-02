@@ -34,24 +34,37 @@ function createApp(dependencies = {}) {
 
   const app = express();
 
+  const allowedOrigins = new Set(config.clientOrigins);
+  const corsOptions = {
+    origin(origin, callback) {
+      // Allow requests with no Origin header (e.g. curl, server-to-server, tests)
+      if (!origin) {
+        return callback(null, true);
+      }
+      let normalized;
+      try {
+        normalized = new URL(origin).origin;
+      } catch {
+        normalized = null;
+      }
+      if (normalized && allowedOrigins.has(normalized)) {
+        // Reflects the exact requesting origin; never "*".
+        return callback(null, true);
+      }
+      return callback(new Error('CORS origin not allowed'));
+    },
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    // The frontend uses no cookies or credentialed fetches, so credentials stay disabled.
+    credentials: false,
+    optionsSuccessStatus: 204,
+    maxAge: 600,
+  };
+
+  // CORS runs before body parsing, rate limiting, routes and error handlers, so
+  // preflights are answered first and every response (including errors) carries CORS headers.
+  app.use(cors(corsOptions));
   app.use(helmet());
-  app.use(
-    cors({
-      origin(origin, callback) {
-        // Allow requests with no Origin header (e.g. curl, server-to-server, tests)
-        if (!origin) {
-          return callback(null, true);
-        }
-        const normalized = origin.replace(/\/+$/, '');
-        if (config.clientOrigins.includes(normalized)) {
-          return callback(null, true);
-        }
-        return callback(new Error('CORS origin not allowed'));
-      },
-      methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type'],
-    })
-  );
 
   app.use(express.json({ limit: '64kb' }));
 

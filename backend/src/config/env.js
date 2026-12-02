@@ -6,6 +6,8 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 const DEFAULT_GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
 const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b';
 const REASONING_EFFORTS = ['low', 'medium', 'high'];
+// Always allowed, in addition to CLIENT_URL: local Vite dev server and the production frontend.
+const DEFAULT_CLIENT_ORIGINS = Object.freeze(['http://localhost:5173', 'https://orbit52.onrender.com']);
 
 function parsePositiveInt(value, fallback, name) {
   if (value === undefined || value === '') {
@@ -32,17 +34,37 @@ function validateUrl(value, fallback, name) {
   return raw.replace(/\/+$/, '');
 }
 
-function parseClientOrigins(rawOrigins) {
-  const source = rawOrigins && rawOrigins.trim() ? rawOrigins : 'http://localhost:5173';
-  const origins = source
-    .split(',')
-    .map((origin) => origin.trim().replace(/\/+$/, ''))
-    .filter(Boolean);
-
-  if (origins.length === 0) {
-    throw new Error('Invalid environment variable CLIENT_URL: at least one origin is required.');
+/**
+ * Reduces a configured URL to its exact browser origin (scheme://host[:port]).
+ * Tolerates surrounding quotes, trailing slashes, paths and uppercase hosts,
+ * which otherwise silently break exact Origin matching. Wildcards are rejected.
+ */
+function normalizeOrigin(value, name = 'CLIENT_URL') {
+  const cleaned = value.trim().replace(/^['"]+|['"]+$/g, '').trim();
+  let parsed;
+  try {
+    parsed = new URL(cleaned);
+  } catch {
+    throw new Error(`Invalid environment variable ${name}: "${cleaned}" is not a valid URL origin.`);
   }
-  return origins;
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new Error(`Invalid environment variable ${name}: "${cleaned}" must use http or https.`);
+  }
+  if (parsed.hostname.includes('*')) {
+    throw new Error(`Invalid environment variable ${name}: wildcard origins are not allowed.`);
+  }
+  return parsed.origin;
+}
+
+/** CLIENT_URL (comma-separated) merged with the built-in local and production origins. */
+function parseClientOrigins(rawOrigins) {
+  const configured = (rawOrigins || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+    .map((origin) => normalizeOrigin(origin));
+
+  return [...new Set([...configured, ...DEFAULT_CLIENT_ORIGINS])];
 }
 
 function loadConfig(overrides = {}) {
@@ -108,4 +130,5 @@ const config = loadConfig();
 module.exports = {
   config,
   loadConfig,
+  DEFAULT_CLIENT_ORIGINS,
 };
