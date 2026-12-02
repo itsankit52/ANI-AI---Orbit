@@ -1772,6 +1772,23 @@ body,
     opacity: 0.7;
 }
 
+.copyright a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.copyright a:hover {
+    color: var(--primary-color);
+}
+
+/* Orbit AI brand mark (inline SVG) */
+.orbit-logo {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
 /* ===== SCROLLBAR STYLING ===== */
 ::-webkit-scrollbar {
     width: 6px;

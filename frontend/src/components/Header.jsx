@@ -1,4 +1,5 @@
 import { useTheme } from '../context/ThemeContext';
+import { OrbitLogo } from './OrbitLogo';
 
 export function Header({
   onNewChat,
@@ -23,12 +24,12 @@ export function Header({
           <i className="fas fa-bars" />
         </button>
 
-        <div className="logo">
+        <div className="logo" title="Orbit AI: Intelligence Beyond Boundaries.">
           <div className="logo-icon">
-            <i className="fas fa-robot" />
+            <OrbitLogo />
           </div>
           <div className="logo-text-group">
-            <h1>ANI AI</h1>
+            <h1>Orbit AI</h1>
           </div>
         </div>
       </div>

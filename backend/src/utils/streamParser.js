@@ -1,40 +1,104 @@
 /**
- * Incremental NDJSON parser for Ollama streaming responses.
- * Safely buffers partial lines across TCP/HTTP stream chunks.
+ * Incremental parser for OpenAI-compatible Server-Sent Event streams
+ * (e.g. GroqCloud Chat Completions with stream: true).
+ *
+ * - Buffers partial lines across network chunks.
+ * - Accepts LF, CRLF and bare CR line endings (including CRLF split across chunks).
+ * - Ignores comment lines (": keep-alive") and non-data fields.
+ * - Joins multi-line `data:` fields per the SSE spec.
+ * - Stops on `data: [DONE]`.
+ * - Never throws on malformed JSON; reports it through onMalformed instead.
  */
-function createNdjsonParser(onObject) {
+function createSseParser({ onData, onDone, onMalformed } = {}) {
   let buffer = '';
+  let dataLines = [];
+  let finished = false;
 
-  function push(chunkText) {
-    if (!chunkText) return;
-    buffer += chunkText;
+  function dispatchEvent() {
+    if (dataLines.length === 0) return;
+    const raw = dataLines.join('\n');
+    dataLines = [];
 
-    let newlineIndex = buffer.indexOf('\n');
-    while (newlineIndex !== -1) {
-      const line = buffer.slice(0, newlineIndex).trim();
-      buffer = buffer.slice(newlineIndex + 1);
+    if (raw.trim() === '[DONE]') {
+      finished = true;
+      onDone?.();
+      return;
+    }
 
-      if (line) {
-        const parsed = JSON.parse(line);
-        onObject(parsed);
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      onMalformed?.();
+      return;
+    }
+    onData?.(parsed);
+  }
+
+  function processLine(line) {
+    if (finished) return;
+    if (line === '') {
+      dispatchEvent();
+      return;
+    }
+    if (line.startsWith(':')) return;
+
+    const colonIndex = line.indexOf(':');
+    const field = colonIndex === -1 ? line : line.slice(0, colonIndex);
+    let value = colonIndex === -1 ? '' : line.slice(colonIndex + 1);
+    if (value.startsWith(' ')) value = value.slice(1);
+
+    if (field === 'data') {
+      dataLines.push(value);
+    }
+  }
+
+  function drainLines(isFinal) {
+    while (!finished) {
+      const lfIndex = buffer.indexOf('\n');
+      const crIndex = buffer.indexOf('\r');
+      if (lfIndex === -1 && crIndex === -1) break;
+
+      let lineEnd;
+      let terminatorLength = 1;
+      if (crIndex !== -1 && (lfIndex === -1 || crIndex < lfIndex)) {
+        // A trailing CR may be the first half of a CRLF split across chunks.
+        if (crIndex === buffer.length - 1 && !isFinal) break;
+        lineEnd = crIndex;
+        if (buffer[crIndex + 1] === '\n') terminatorLength = 2;
+      } else {
+        lineEnd = lfIndex;
       }
 
-      newlineIndex = buffer.indexOf('\n');
+      const line = buffer.slice(0, lineEnd);
+      buffer = buffer.slice(lineEnd + terminatorLength);
+      processLine(line);
     }
+  }
+
+  function push(chunkText) {
+    if (!chunkText || finished) return;
+    buffer += chunkText;
+    drainLines(false);
   }
 
   function flush() {
-    const remaining = buffer.trim();
-    buffer = '';
-    if (remaining) {
-      const parsed = JSON.parse(remaining);
-      onObject(parsed);
+    if (finished) return;
+    drainLines(true);
+    if (buffer) {
+      processLine(buffer);
+      buffer = '';
     }
+    dispatchEvent();
   }
 
-  return { push, flush };
+  return {
+    push,
+    flush,
+    isDone: () => finished,
+  };
 }
 
 module.exports = {
-  createNdjsonParser,
+  createSseParser,
 };

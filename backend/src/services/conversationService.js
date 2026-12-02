@@ -92,7 +92,7 @@ function createConversationService({ config }) {
   }
 
   /**
-   * Builds context-window-safe message array for Ollama /api/chat.
+   * Builds context-window-safe message array for the AI chat completions request.
    * Ensures strict isolation per conversation, alternating user/assistant ordering,
    * and bounded history within MAX_CONTEXT_MESSAGES and MAX_CONTEXT_CHARS.
    */

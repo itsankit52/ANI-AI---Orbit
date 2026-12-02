@@ -6,7 +6,7 @@ function writeSseEvent(res, eventName, payload) {
   res.write(`data: ${JSON.stringify(payload)}\n\n`);
 }
 
-function createChatController({ ollamaService, conversationService }) {
+function createChatController({ aiService, conversationService }) {
   async function chat(req, res, next) {
     const { message, conversationId } = req.validatedChat;
     const abortController = new AbortController();
@@ -22,7 +22,7 @@ function createChatController({ ollamaService, conversationService }) {
       const conversation = conversationService.getOrCreateConversation(conversationId);
       const contextMessages = conversationService.buildContextMessages(conversation.id, message);
 
-      const result = await ollamaService.chat({
+      const result = await aiService.chat({
         messages: contextMessages,
         signal: abortController.signal,
       });
@@ -80,7 +80,7 @@ function createChatController({ ollamaService, conversationService }) {
     });
 
     try {
-      await ollamaService.streamChat({
+      await aiService.streamChat({
         messages: contextMessages,
         signal: abortController.signal,
         onToken: (token) => {

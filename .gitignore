@@ -8,7 +8,7 @@ backend/node_modules/
 .env.local
 backend/.env
 frontend/.env
-
+.env.example
 # Build outputs
 dist/
 frontend/dist/

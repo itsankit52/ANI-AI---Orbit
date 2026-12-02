@@ -3,7 +3,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 
 const { config: defaultConfig } = require('./config/env');
-const { createOllamaService } = require('./services/ollamaService');
+const { createGroqService } = require('./services/groqService');
 const { createConversationService } = require('./services/conversationService');
 const { createAiController } = require('./controllers/aiController');
 const { createChatController } = require('./controllers/chatController');
@@ -18,17 +18,17 @@ const { notFoundHandler, createErrorHandler } = require('./middleware/errorHandl
 
 function createApp(dependencies = {}) {
   const config = dependencies.config || defaultConfig;
-  const ollamaService =
-    dependencies.ollamaService ||
-    createOllamaService({
+  const aiService =
+    dependencies.aiService ||
+    createGroqService({
       config,
       fetchImpl: dependencies.fetchImpl || global.fetch,
     });
   const conversationService =
     dependencies.conversationService || createConversationService({ config });
 
-  const aiController = createAiController({ ollamaService });
-  const chatController = createChatController({ ollamaService, conversationService });
+  const aiController = createAiController({ aiService });
+  const chatController = createChatController({ aiService, conversationService });
   const conversationController = createConversationController({ conversationService });
   const validateChatRequest = createChatValidator(config);
 
@@ -67,7 +67,7 @@ function createApp(dependencies = {}) {
   app.use(notFoundHandler);
   app.use(createErrorHandler(config));
 
-  return { app, config, ollamaService, conversationService };
+  return { app, config, aiService, conversationService };
 }
 
 module.exports = {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChatMessage } from "./ChatMessage";
+import { OrbitLogo } from "./OrbitLogo";
 
 const SAMPLE_PROMPTS = [
   {
@@ -47,7 +48,7 @@ export function ChatPanel({ chat, onSpeak, sidebarOpen, onToggleSidebar }) {
   return (
     <section
       className="panel chat-panel chat-workspace-section"
-      aria-label="ANI AI Chat"
+      aria-label="Orbit AI Chat"
     >
       {/* 1. Conversation Header */}
       <div className="panel-header chat-header-bar">
@@ -122,8 +123,9 @@ export function ChatPanel({ chat, onSpeak, sidebarOpen, onToggleSidebar }) {
       <div className="chat-messages" id="chatMessages">
         {chat.activeMessages.length === 0 ? (
           <div className="chat-empty-state">
-            <i className="fas fa-brain empty-icon" />
-            <h3>How can I assist you today?</h3>
+            <OrbitLogo className="empty-icon" />
+            <h3>Welcome to Orbit AI</h3>
+            <p>Intelligence Beyond Boundaries. How can I assist you today?</p>
             <p>
               Ask any question about programming, science, mathematics,
               technology, writing, or reasoning. Responses are generated with

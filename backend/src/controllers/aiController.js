@@ -1,7 +1,7 @@
-function createAiController({ ollamaService }) {
+function createAiController({ aiService }) {
   async function getAiStatus(req, res, next) {
     try {
-      const status = await ollamaService.getStatus();
+      const status = await aiService.getStatus();
       res.status(200).json({
         success: true,
         data: status,
@@ -13,7 +13,7 @@ function createAiController({ ollamaService }) {
 
   async function getModels(req, res, next) {
     try {
-      const data = await ollamaService.listModels();
+      const data = await aiService.listModels();
       res.status(200).json({
         success: true,
         data,

@@ -27,7 +27,7 @@ export function ChatMessage({ message, onRetry, onSpeak }) {
               <span />
               <span />
             </div>
-            <span>ANI is thinking...</span>
+            <span>Orbit AI is thinking...</span>
           </div>
         ) : isUser ? (
           <div style={{ whiteSpace: 'pre-wrap' }}>{message.content}</div>
@@ -37,7 +37,7 @@ export function ChatMessage({ message, onRetry, onSpeak }) {
       </div>
 
       <div className="chat-message-meta">
-        <span className="chat-message-role">{isUser ? 'YOU' : 'ANI AI'}</span>
+        <span className="chat-message-role">{isUser ? 'YOU' : 'ORBIT AI'}</span>
         <span>{message.timestamp}</span>
 
         {!isUser && message.content && message.status !== 'streaming' && (

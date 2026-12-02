@@ -1,3 +1,5 @@
+import { OrbitLogo } from './OrbitLogo';
+
 export function SidebarHeader({
   onNewConversation,
   onClose,
@@ -9,9 +11,9 @@ export function SidebarHeader({
       <div className="sidebar-branding">
         <div className="sidebar-logo">
           <div className="sidebar-logo-icon">
-            <i className="fas fa-robot" />
+            <OrbitLogo />
           </div>
-          <span className="sidebar-logo-title">ANI AI</span>
+          <span className="sidebar-logo-title">Orbit AI</span>
         </div>
 
         <button

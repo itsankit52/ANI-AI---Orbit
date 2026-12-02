@@ -3,6 +3,10 @@ const dotenv = require('dotenv');
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+const DEFAULT_GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b';
+const REASONING_EFFORTS = ['low', 'medium', 'high'];
+
 function parsePositiveInt(value, fallback, name) {
   if (value === undefined || value === '') {
     return fallback;
@@ -49,30 +53,54 @@ function loadConfig(overrides = {}) {
     throw new Error('Invalid environment variable PORT: must be between 1 and 65535.');
   }
 
-  const ollamaBaseUrl = validateUrl(
-    env.OLLAMA_BASE_URL,
-    'http://localhost:11434',
-    'OLLAMA_BASE_URL'
-  );
+  const groqBaseUrl = validateUrl(env.GROQ_BASE_URL, DEFAULT_GROQ_BASE_URL, 'GROQ_BASE_URL');
 
-  const ollamaModel = (env.OLLAMA_MODEL || 'llama3.2').trim();
-  if (!ollamaModel) {
-    throw new Error('Invalid environment variable OLLAMA_MODEL: cannot be empty.');
+  const groqModel = (env.GROQ_MODEL || DEFAULT_GROQ_MODEL).trim();
+  if (!groqModel) {
+    throw new Error('Invalid environment variable GROQ_MODEL: cannot be empty.');
+  }
+
+  // A missing key must not block startup; /api/ai/status reports ready:false instead.
+  const groqApiKey = typeof env.GROQ_API_KEY === 'string' ? env.GROQ_API_KEY.trim() : '';
+
+  const reasoningEffort = (env.AI_REASONING_EFFORT || 'low').trim().toLowerCase();
+  if (!REASONING_EFFORTS.includes(reasoningEffort)) {
+    throw new Error(
+      `Invalid environment variable AI_REASONING_EFFORT: must be one of ${REASONING_EFFORTS.join(', ')}.`
+    );
   }
 
   const clientOrigins = parseClientOrigins(env.CLIENT_URL);
 
-  return Object.freeze({
+  const config = {
     nodeEnv: env.NODE_ENV || 'development',
     port,
-    ollamaBaseUrl,
-    ollamaModel,
+    aiProvider: 'groq',
+    groqBaseUrl,
+    groqModel,
+    hasGroqApiKey: groqApiKey.length > 0,
+    maxCompletionTokens: parsePositiveInt(
+      env.AI_MAX_COMPLETION_TOKENS,
+      4096,
+      'AI_MAX_COMPLETION_TOKENS'
+    ),
+    reasoningEffort,
     clientOrigins,
     requestTimeoutMs: parsePositiveInt(env.REQUEST_TIMEOUT_MS, 120000, 'REQUEST_TIMEOUT_MS'),
     maxMessageLength: parsePositiveInt(env.MAX_MESSAGE_LENGTH, 8000, 'MAX_MESSAGE_LENGTH'),
     maxContextMessages: parsePositiveInt(env.MAX_CONTEXT_MESSAGES, 20, 'MAX_CONTEXT_MESSAGES'),
     maxContextChars: parsePositiveInt(env.MAX_CONTEXT_CHARS, 24000, 'MAX_CONTEXT_CHARS'),
+  };
+
+  // Non-enumerable so the secret never appears in JSON.stringify, console.log or spreads.
+  Object.defineProperty(config, 'groqApiKey', {
+    value: groqApiKey,
+    enumerable: false,
+    writable: false,
+    configurable: false,
   });
+
+  return Object.freeze(config);
 }
 
 const config = loadConfig();

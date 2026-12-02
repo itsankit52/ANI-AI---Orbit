@@ -37,7 +37,7 @@ export function ChatHistoryList({
           <div className="sidebar-empty-state">
             <i className="fas fa-comments sidebar-empty-icon" />
             <p>No conversations yet.</p>
-            <span>Ask ANI a question to get started.</span>
+            <span>Ask Orbit AI a question to get started.</span>
           </div>
         ) : filtered.length === 0 ? (
           <div className="sidebar-empty-state">
