@@ -78,33 +78,6 @@ With an intuitive interface and real-time AI responses, Orbit.ai provides a smoo
 - Server-Sent Events (SSE)
 - GroqCloud (OpenAI-compatible Chat Completions API)
 
-## AI Provider
-
-Orbit.ai generates responses with [GroqCloud](https://console.groq.com) using the `openai/gpt-oss-20b` model by default. The backend calls Groq's OpenAI-compatible Chat Completions API and streams answers to the browser over Server-Sent Events. Messages are sent to GroqCloud for processing.
-
-The Groq API key is used only by the backend and is never sent to the frontend. If the key is missing, the server still starts and the app shows the AI assistant as offline.
-
-### Backend environment variables (`backend/.env`)
-
-| Variable | Required | Default |
-| --- | --- | --- |
-| `GROQ_API_KEY` | Yes | - |
-| `GROQ_BASE_URL` | No | `https://api.groq.com/openai/v1` |
-| `GROQ_MODEL` | No | `openai/gpt-oss-20b` |
-| `AI_MAX_COMPLETION_TOKENS` | No | `4096` |
-| `AI_REASONING_EFFORT` | No | `low` (`low`, `medium`, `high`) |
-| `CLIENT_URL` | No | `http://localhost:5173` (comma-separated list allowed) |
-
-See `backend/.env.example` for the full list.
-
-### Tests
-
-```bash
-cd backend
-npm test                     # unit tests, no API key required
-LIVE_GROQ=1 npm test         # also runs live GroqCloud tests (needs GROQ_API_KEY)
-```
-
 ## Project Vision
 
 The goal of Orbit.ai is to provide a simple, accessible, and efficient AI-powered platform where users can learn, develop, explore ideas, and solve everyday problems through intelligent conversations.
