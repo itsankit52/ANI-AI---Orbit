@@ -1,7 +1,7 @@
 // Product identity. Constant names keep the original ANI_ prefix as internal identifiers.
 const ANI_IDENTITY = Object.freeze({
-  name: 'Orbit AI',
-  fullName: 'Orbit AI Assistant',
+  name: 'Orbit.ai',
+  fullName: 'Orbit.ai',
   tagline: 'Intelligence Beyond Boundaries.',
   developer: 'Ankit Thakur',
   portfolioUrl: 'https://ankit5.netlify.app/',

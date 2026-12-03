@@ -1,16 +1,16 @@
-# Orbit AI Assistant
+# Orbit.ai
 
 ### Intelligence Beyond Boundaries.
 
 ## About
 
-Orbit AI Assistant is an AI-powered personal assistant, developed by Ankit Thakur, designed to make everyday interactions with artificial intelligence simple, intuitive, and productive.
+Orbit.ai is an AI-powered personal assistant, developed by Ankit Thakur, designed to make everyday interactions with artificial intelligence simple, intuitive, and productive.
 
 It allows users to ask questions, explore ideas, solve problems, learn new concepts, and get assistance with various tasks through natural language conversations.
 
-With an intuitive interface and real-time AI responses, Orbit AI provides a smooth conversational experience for both everyday users and developers.
+With an intuitive interface and real-time AI responses, Orbit.ai provides a smooth conversational experience for both everyday users and developers.
 
-## What Orbit AI Can Do
+## What Orbit.ai Can Do
 
 ### 1. Intelligent Conversations
 
@@ -64,7 +64,7 @@ With an intuitive interface and real-time AI responses, Orbit AI provides a smoo
 - **Markdown Support:** View structured answers with headings, lists, tables, and formatted text.
 - **Code Highlighting:** Read programming code with syntax highlighting.
 - **Dark and Light Mode:** Switch between themes according to your preference.
-- **Responsive Interface:** Use Orbit AI across desktop, tablet, and mobile devices.
+- **Responsive Interface:** Use Orbit.ai across desktop, tablet, and mobile devices.
 - **Collapsible Sidebar:** Access chat history and navigation through a convenient sidebar.
 
 ## Technology Stack
@@ -80,7 +80,7 @@ With an intuitive interface and real-time AI responses, Orbit AI provides a smoo
 
 ## AI Provider
 
-Orbit AI generates responses with [GroqCloud](https://console.groq.com) using the `openai/gpt-oss-20b` model by default. The backend calls Groq's OpenAI-compatible Chat Completions API and streams answers to the browser over Server-Sent Events. Messages are sent to GroqCloud for processing.
+Orbit.ai generates responses with [GroqCloud](https://console.groq.com) using the `openai/gpt-oss-20b` model by default. The backend calls Groq's OpenAI-compatible Chat Completions API and streams answers to the browser over Server-Sent Events. Messages are sent to GroqCloud for processing.
 
 The Groq API key is used only by the backend and is never sent to the frontend. If the key is missing, the server still starts and the app shows the AI assistant as offline.
 
@@ -107,7 +107,7 @@ LIVE_GROQ=1 npm test         # also runs live GroqCloud tests (needs GROQ_API_KE
 
 ## Project Vision
 
-The goal of Orbit AI Assistant is to provide a simple, accessible, and efficient AI-powered platform where users can learn, develop, explore ideas, and solve everyday problems through intelligent conversations.
+The goal of Orbit.ai is to provide a simple, accessible, and efficient AI-powered platform where users can learn, develop, explore ideas, and solve everyday problems through intelligent conversations.
 
 ## Author
 
@@ -119,6 +119,6 @@ B.Tech Computer Science and Engineering Student
 
 ---
 
-**Orbit AI Assistant**
+**Orbit.ai**
 
 *Intelligence Beyond Boundaries.*

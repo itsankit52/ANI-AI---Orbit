@@ -23,17 +23,17 @@ function postJson(url, body) {
   });
 }
 
-describe('Orbit AI identity system prompt', () => {
+describe('Orbit.ai identity system prompt', () => {
   it('defines the product identity and developer', () => {
-    assert.equal(ANI_IDENTITY.name, 'Orbit AI');
-    assert.equal(ANI_IDENTITY.fullName, 'Orbit AI Assistant');
+    assert.equal(ANI_IDENTITY.name, 'Orbit.ai');
+    assert.equal(ANI_IDENTITY.fullName, 'Orbit.ai');
     assert.equal(ANI_IDENTITY.tagline, 'Intelligence Beyond Boundaries.');
     assert.equal(ANI_IDENTITY.developer, 'Ankit Thakur');
     assert.equal(ANI_IDENTITY.portfolioUrl, 'https://ankit5.netlify.app/');
-    assert.ok(ANI_SYSTEM_PROMPT.startsWith('You are Orbit AI'));
+    assert.ok(ANI_SYSTEM_PROMPT.startsWith('You are Orbit.ai'));
     assert.ok(ANI_SYSTEM_PROMPT.includes('developed by Ankit Thakur'));
     assert.ok(ANI_SYSTEM_PROMPT.includes('https://ankit5.netlify.app/'));
-    assert.ok(ANI_SYSTEM_PROMPT.includes('I am Orbit AI, your personal AI assistant, developed by Ankit Thakur.'));
+    assert.ok(ANI_SYSTEM_PROMPT.includes('I am Orbit.ai, your personal AI assistant, developed by Ankit Thakur.'));
     assert.ok(!/\bANI\b/.test(ANI_SYSTEM_PROMPT), 'old brand name must not appear in the prompt');
   });
 
@@ -48,7 +48,7 @@ describe('Orbit AI identity system prompt', () => {
     assert.match(ANI_SYSTEM_PROMPT, /never claim .* trained from scratch/);
     assert.match(
       ANI_SYSTEM_PROMPT,
-      /never claim that Orbit AI, its underlying language model, or its architecture was created, built, designed, or trained by Ankit Thakur/
+      /never claim that Orbit\.ai, its underlying language model, or its architecture was created, built, designed, or trained by Ankit Thakur/
     );
     assert.match(ANI_SYSTEM_PROMPT, /Do not describe, characterize, or speculate about the architecture/);
     assert.match(ANI_SYSTEM_PROMPT, /ALWAYS begin your reply with this introduction/);
@@ -77,7 +77,7 @@ describe('Orbit AI identity system prompt', () => {
   });
 });
 
-describe('Orbit AI identity prompt is applied to streaming and non-streaming chat', () => {
+describe('Orbit.ai identity prompt is applied to streaming and non-streaming chat', () => {
   it('sends the identity system prompt for every identity and technical question', async () => {
     const captured = [];
     const { app } = createApp({
@@ -87,8 +87,8 @@ describe('Orbit AI identity prompt is applied to streaming and non-streaming cha
         const body = JSON.parse(init.body);
         captured.push(body);
         return body.stream
-          ? m.sseStreamResponse([m.tokenFrame("I am Orbit AI."), m.finishFrame(), m.DONE_FRAME])
-          : m.completionResponse("I am Orbit AI.");
+          ? m.sseStreamResponse([m.tokenFrame("I am Orbit.ai."), m.finishFrame(), m.DONE_FRAME])
+          : m.completionResponse("I am Orbit.ai.");
       },
     });
     const srv = await m.startTestServer(app);

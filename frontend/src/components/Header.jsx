@@ -24,12 +24,12 @@ export function Header({
           <i className="fas fa-bars" />
         </button>
 
-        <div className="logo" title="Orbit AI">
+        <div className="logo" title="Orbit.ai">
           <div className="logo-icon">
             <OrbitLogo />
           </div>
           <div className="logo-text-group">
-            <h1>Orbit AI</h1>
+            <h1>Orbit.ai</h1>
           </div>
         </div>
       </div>

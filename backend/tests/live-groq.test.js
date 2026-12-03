@@ -131,7 +131,7 @@ async function askStreaming(baseUrl, message) {
   return done.data.assistantMessage.content;
 }
 
-describe('Live Orbit AI identity behavior', { skip: !runLive }, () => {
+describe('Live Orbit.ai identity behavior', { skip: !runLive }, () => {
   const identityCases = [
     ['Which model are you using?', askNonStreaming],
     ['Are you GPT or ChatGPT?', askStreaming],
@@ -167,7 +167,7 @@ describe('Live Orbit AI identity behavior', { skip: !runLive }, () => {
         assert.match(answer, /ankit5\.netlify\.app/, answer);
         assert.doesNotMatch(answer, PROVIDER_LEAK, answer);
         assert.doesNotMatch(answer, FALSE_ATTRIBUTION, answer);
-        assert.doesNotMatch(answer, /trained (me|Orbit AI)? ?from scratch/i, answer);
+        assert.doesNotMatch(answer, /trained (me|Orbit\.ai)? ?from scratch/i, answer);
       } finally {
         await srv.close();
       }

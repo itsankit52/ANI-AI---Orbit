@@ -10,24 +10,23 @@ const read = (rel) => readFileSync(join(root, rel), 'utf8');
 // Internal identifiers intentionally kept (theme storage key, stylesheet filename).
 const INTERNAL_IDENTIFIERS = /ani-ai-theme|styles\/ani\.css/g;
 
-test('Orbit AI branding', async (t) => {
-  await t.test('HTML metadata uses Orbit AI title, description, and favicon', () => {
+test('Orbit.ai branding', async (t) => {
+  await t.test('HTML metadata uses Orbit.ai title, description, and favicon', () => {
     const html = read('index.html');
-    assert.match(html, /<title>Orbit AI Assistant \| Intelligence Beyond Boundaries\.<\/title>/);
-    assert.match(html, /<meta\s+name="description"\s+content="Orbit AI Assistant[^"]*Ankit Thakur/);
+    assert.match(html, /<title>Orbit\.ai \| Intelligence Beyond Boundaries\.<\/title>/);
+    assert.match(html, /<meta\s+name="description"\s+content="Orbit\.ai[^"]*Ankit Thakur/);
     assert.match(html, /rel="icon" type="image\/svg\+xml" href="\/favicon\.svg"/);
-    assert.match(read('public/favicon.svg'), /<svg[\s\S]*Orbit AI/);
+    assert.match(read('public/favicon.svg'), /<svg[\s\S]*Orbit\.ai/);
   });
 
-  await t.test('header, sidebar, chat, and footer show Orbit AI', () => {
-    assert.match(read('src/components/Header.jsx'), /<h1>Orbit AI<\/h1>/);
-    assert.match(read('src/components/SidebarHeader.jsx'), />Orbit AI<\/span>/);
-    assert.match(read('src/components/ChatMessage.jsx'), /'ORBIT AI'/);
-    assert.match(read('src/components/ChatMessage.jsx'), /Orbit AI is thinking/);
-    assert.match(read('src/components/ChatPanel.jsx'), /Welcome to Orbit AI/);
-    assert.match(read('src/components/ChatPanel.jsx'), /Intelligence Beyond Boundaries\./);
+  await t.test('header, sidebar, chat, and footer show Orbit.ai', () => {
+    assert.match(read('src/components/Header.jsx'), /<h1>Orbit\.ai<\/h1>/);
+    assert.match(read('src/components/SidebarHeader.jsx'), />Orbit\.ai<\/span>/);
+    assert.match(read('src/components/ChatMessage.jsx'), /Orbit\.ai is thinking/);
+    assert.match(read('src/components/ChatPanel.jsx'), /Hello, I'm Orbit\./);
+    assert.match(read('src/components/ChatPanel.jsx'), /intelligent companion/);
     const footer = read('src/components/Footer.jsx');
-    assert.match(footer, /Orbit AI Assistant/);
+    assert.match(footer, /Orbit\.ai/);
     assert.match(footer, /href="https:\/\/ankit5\.netlify\.app\/"/);
     assert.match(footer, /rel="noopener noreferrer"/);
   });

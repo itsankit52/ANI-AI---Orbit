@@ -380,7 +380,7 @@ export function useChatStream({ onCoreStateChange, onSpeak, onLog }) {
           });
         } else {
           finalizeAssistantMessage({
-            content: err.message || 'Failed to get response from Orbit AI.',
+            content: err.message || 'Failed to get response from Orbit.ai.',
             status: 'error',
             errorCode: err.code || 'NETWORK_ERROR',
           });

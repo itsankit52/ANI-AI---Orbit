@@ -21,7 +21,7 @@ export function ChatMessage({ message, onRetry, onSpeak }) {
     <div className={`chat-message-row ${message.role} ${isError ? 'error' : ''}`}>
       <div className="chat-bubble">
         {isThinking ? (
-          <div className="thinking-indicator" aria-label="Orbit AI is thinking">
+          <div className="thinking-indicator" aria-label="Orbit.ai is thinking">
             <div className="thinking-dots" aria-hidden="true">
               <span />
               <span />

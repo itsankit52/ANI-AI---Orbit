@@ -4,14 +4,6 @@ import { OrbitLogo } from "./OrbitLogo";
 
 const SAMPLE_PROMPTS = [
   {
-    label: "How are AI agents transforming software development?",
-    icon: "fa-robot",
-  },
-  {
-    label: "Explain how neural networks learn from data",
-    icon: "fa-brain",
-  },
-  {
     label: "What causes black holes to form?",
     icon: "fa-atom",
   },
@@ -48,7 +40,7 @@ export function ChatPanel({ chat, onSpeak, sidebarOpen, onToggleSidebar }) {
   return (
     <section
       className="panel chat-panel chat-workspace-section"
-      aria-label="Orbit AI Chat"
+      aria-label="Orbit.ai Chat"
     >
       {/* ── Conversation header ── */}
       <div className="panel-header chat-header-bar">
@@ -133,10 +125,6 @@ export function ChatPanel({ chat, onSpeak, sidebarOpen, onToggleSidebar }) {
             </div>
 
             <h3 className="welcome-heading">Hello, I'm Orbit.</h3>
-            <p className="welcome-sub">
-              Your intelligent companion for ideas, learning, and productivity.
-            </p>
-
             <div className="prompt-suggestions" role="list">
               {SAMPLE_PROMPTS.map((item) => (
                 <button

@@ -1,7 +1,7 @@
 {
   "name": "ani-ai-assistant-backend",
   "version": "2.0.0",
-  "description": "Node.js + Express backend with GroqCloud AI integration and SSE streaming for Orbit AI Assistant",
+  "description": "Node.js + Express backend with GroqCloud AI integration and SSE streaming for Orbit.ai",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

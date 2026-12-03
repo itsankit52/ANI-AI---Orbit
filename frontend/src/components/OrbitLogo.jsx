@@ -57,7 +57,7 @@ function OrbitLogo3D() {
       height="140"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Orbit AI"
+      aria-label="Orbit.ai"
       role="img"
       style={{ overflow: 'visible', display: 'block' }}
     >

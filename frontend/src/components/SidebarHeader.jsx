@@ -14,7 +14,7 @@ export function SidebarHeader({
           <div className="sidebar-logo-icon">
             <OrbitLogo />
           </div>
-          <span className="sidebar-logo-title">Orbit AI</span>
+          <span className="sidebar-logo-title">Orbit.ai</span>
         </div>
 
         <button
