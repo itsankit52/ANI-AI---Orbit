@@ -8,6 +8,7 @@ export function SidebarHeader({
 }) {
   return (
     <div className="sidebar-top-section">
+      {/* Branding row */}
       <div className="sidebar-branding">
         <div className="sidebar-logo">
           <div className="sidebar-logo-icon">
@@ -27,6 +28,7 @@ export function SidebarHeader({
         </button>
       </div>
 
+      {/* New chat */}
       <button
         type="button"
         className="sidebar-new-chat-btn"
@@ -37,12 +39,13 @@ export function SidebarHeader({
         <span>New Chat</span>
       </button>
 
+      {/* Search */}
       <div className="sidebar-search-box">
         <i className="fas fa-search sidebar-search-icon" aria-hidden="true" />
         <input
           type="text"
           className="sidebar-search-input"
-          placeholder="Search chats..."
+          placeholder="Search conversations…"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           aria-label="Search conversation history"

@@ -24,7 +24,7 @@ export function Header({
           <i className="fas fa-bars" />
         </button>
 
-        <div className="logo" title="Orbit AI: Intelligence Beyond Boundaries.">
+        <div className="logo" title="Orbit AI">
           <div className="logo-icon">
             <OrbitLogo />
           </div>
@@ -59,7 +59,7 @@ export function Header({
           type="button"
           className="chat-header-btn icon-only-btn"
           onClick={onOpenSettings}
-          title="Chatbot Settings"
+          title="Settings"
           aria-label="Open Settings"
         >
           <i className="fas fa-sliders-h" />

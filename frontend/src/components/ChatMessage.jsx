@@ -13,7 +13,7 @@ export function ChatMessage({ message, onRetry, onSpeak }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback ignored
+      // Clipboard write failed silently
     }
   };
 
@@ -21,13 +21,13 @@ export function ChatMessage({ message, onRetry, onSpeak }) {
     <div className={`chat-message-row ${message.role} ${isError ? 'error' : ''}`}>
       <div className="chat-bubble">
         {isThinking ? (
-          <div className="thinking-indicator">
+          <div className="thinking-indicator" aria-label="Orbit AI is thinking">
             <div className="thinking-dots" aria-hidden="true">
               <span />
               <span />
               <span />
             </div>
-            <span>Orbit AI is thinking...</span>
+            <span>Thinking…</span>
           </div>
         ) : isUser ? (
           <div style={{ whiteSpace: 'pre-wrap' }}>{message.content}</div>
@@ -37,16 +37,19 @@ export function ChatMessage({ message, onRetry, onSpeak }) {
       </div>
 
       <div className="chat-message-meta">
-        <span className="chat-message-role">{isUser ? 'YOU' : 'ORBIT AI'}</span>
+        <span className="chat-message-role">
+          {isUser ? 'You' : 'Orbit'}
+        </span>
         <span>{message.timestamp}</span>
 
+        {/* Assistant action buttons — only when complete */}
         {!isUser && message.content && message.status !== 'streaming' && (
           <>
             <button
               type="button"
               className="message-inline-btn"
               onClick={handleCopy}
-              title="Copy message to clipboard"
+              title="Copy to clipboard"
             >
               <i className={`fas ${copied ? 'fa-check' : 'fa-copy'}`} />
               <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -57,7 +60,7 @@ export function ChatMessage({ message, onRetry, onSpeak }) {
                 type="button"
                 className="message-inline-btn"
                 onClick={() => onRetry(message.id)}
-                title="Regenerate this response"
+                title="Regenerate response"
               >
                 <i className="fas fa-redo" />
                 <span>Regenerate</span>
@@ -69,9 +72,13 @@ export function ChatMessage({ message, onRetry, onSpeak }) {
                 type="button"
                 className="message-inline-btn"
                 onClick={() =>
-                  onSpeak(message.content.replace(/```[\s\S]*?```/g, 'code block').slice(0, 400))
+                  onSpeak(
+                    message.content
+                      .replace(/```[\s\S]*?```/g, 'code block')
+                      .slice(0, 400)
+                  )
                 }
-                title="Read response aloud"
+                title="Read aloud"
               >
                 <i className="fas fa-volume-up" />
                 <span>Speak</span>
@@ -80,12 +87,13 @@ export function ChatMessage({ message, onRetry, onSpeak }) {
           </>
         )}
 
+        {/* Error retry */}
         {isError && message.promptForRetry && onRetry && (
           <button
             type="button"
             className="message-inline-btn danger"
             onClick={() => onRetry(message.id)}
-            title="Retry failed message"
+            title="Retry"
           >
             <i className="fas fa-redo" />
             <span>Retry</span>

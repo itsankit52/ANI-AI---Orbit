@@ -17,15 +17,8 @@ export function ChatSettingsModal({
       document.body.style.overflow = '';
       return undefined;
     }
-
     document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-
+    const handleKeyDown = (e) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = '';
@@ -38,9 +31,7 @@ export function ChatSettingsModal({
   return (
     <div
       className="modal-overlay active"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
         className="modal settings-modal"
@@ -48,9 +39,10 @@ export function ChatSettingsModal({
         aria-modal="true"
         aria-labelledby="settingsModalTitle"
       >
+        {/* Header */}
         <div className="modal-header">
           <h2 id="settingsModalTitle">
-            <i className="fas fa-sliders-h" /> Chatbot Settings &amp; Preferences
+            <i className="fas fa-sliders-h" /> Settings
           </h2>
           <button
             className="close-btn"
@@ -62,14 +54,17 @@ export function ChatSettingsModal({
           </button>
         </div>
 
+        {/* Body */}
         <div className="modal-content">
           <div className="settings-section">
+
+            {/* Theme */}
             <div className="settings-row theme-settings-row">
               <div className="settings-label">
-                <strong>Appearance Theme</strong>
-                <p>Switch between dark obsidian and clean light interface.</p>
+                <strong>Appearance</strong>
+                <p>Switch between dark and light interface.</p>
               </div>
-              <div className="theme-segmented-control" role="radiogroup" aria-label="Theme Selector">
+              <div className="theme-segmented-control" role="radiogroup" aria-label="Theme">
                 <button
                   type="button"
                   role="radio"
@@ -78,7 +73,7 @@ export function ChatSettingsModal({
                   onClick={() => setTheme('dark')}
                 >
                   <i className="fas fa-moon" />
-                  <span>Dark Mode</span>
+                  <span>Dark</span>
                 </button>
                 <button
                   type="button"
@@ -88,78 +83,73 @@ export function ChatSettingsModal({
                   onClick={() => setTheme('light')}
                 >
                   <i className="fas fa-sun" />
-                  <span>Light Mode</span>
+                  <span>Light</span>
                 </button>
               </div>
             </div>
 
+            {/* AI Status */}
             <div className="settings-row">
               <div className="settings-label">
-                <strong>AI Service Status</strong>
-                <p>Status of the backend intelligent assistant service.</p>
+                <strong>AI Service</strong>
+                <p>Status of the backend assistant service.</p>
               </div>
               <div className={`settings-value ${aiStatus?.ready ? 'success' : 'error'}`}>
                 {aiStatus?.ready ? 'Connected' : 'Offline'}
               </div>
             </div>
 
+            {/* Context */}
             <div className="settings-row">
               <div className="settings-label">
-                <strong>Context Memory Budget</strong>
-                <p>Sliding window multi-turn context managed per conversation.</p>
+                <strong>Context Window</strong>
+                <p>Sliding multi-turn context per conversation.</p>
               </div>
-              <div className="settings-value">
-                20 messages / 24,000 chars
-              </div>
+              <div className="settings-value">20 msgs / 24k chars</div>
             </div>
 
+            {/* Streaming */}
             <div className="settings-row">
               <div className="settings-label">
-                <strong>Streaming Engine</strong>
+                <strong>Streaming</strong>
                 <p>Real-time token generation.</p>
               </div>
-              <div className="settings-value">
-                Server-Sent Events (SSE)
-              </div>
+              <div className="settings-value">SSE</div>
             </div>
 
+            {/* Auto-Speak */}
             <div className="settings-row">
               <div className="settings-label">
-                <strong>Voice Readout (Auto-Speak)</strong>
-                <p>Read out assistant responses automatically via speech synthesis.</p>
+                <strong>Auto-Speak</strong>
+                <p>Read responses aloud automatically.</p>
               </div>
-              <div>
-                <button
-                  type="button"
-                  className={`chat-action-btn ${autoSpeak ? 'active' : ''}`}
-                  onClick={() => onToggleAutoSpeak?.(!autoSpeak)}
-                >
-                  <i className={`fas ${autoSpeak ? 'fa-volume-up' : 'fa-volume-mute'}`} />
-                  {autoSpeak ? 'Auto-Speak On' : 'Auto-Speak Off'}
-                </button>
-              </div>
+              <button
+                type="button"
+                className={`chat-action-btn ${autoSpeak ? 'active' : ''}`}
+                onClick={() => onToggleAutoSpeak?.(!autoSpeak)}
+              >
+                <i className={`fas ${autoSpeak ? 'fa-volume-up' : 'fa-volume-mute'}`} />
+                {autoSpeak ? 'On' : 'Off'}
+              </button>
             </div>
 
+            {/* Clear chat */}
             {hasActiveMessages && (
               <div className="settings-row">
                 <div className="settings-label">
-                  <strong>Clear Current Conversation</strong>
-                  <p>Reset messages in the currently selected conversation.</p>
+                  <strong>Clear Conversation</strong>
+                  <p>Remove all messages in the current conversation.</p>
                 </div>
-                <div>
-                  <button
-                    type="button"
-                    className="chat-action-btn danger"
-                    onClick={() => {
-                      onClearActiveChat?.();
-                      onClose();
-                    }}
-                  >
-                    <i className="fas fa-eraser" /> Clear Messages
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="chat-action-btn danger"
+                  onClick={() => { onClearActiveChat?.(); onClose(); }}
+                >
+                  <i className="fas fa-eraser" /> Clear
+                </button>
               </div>
             )}
+
           </div>
         </div>
       </div>

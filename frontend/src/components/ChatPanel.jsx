@@ -50,17 +50,23 @@ export function ChatPanel({ chat, onSpeak, sidebarOpen, onToggleSidebar }) {
       className="panel chat-panel chat-workspace-section"
       aria-label="Orbit AI Chat"
     >
-      {/* 1. Conversation Header */}
+      {/* ── Conversation header ── */}
       <div className="panel-header chat-header-bar">
         <div className="chat-title-group">
           <h2>
-            <i className="fas fa-comments" />
-            <span>Active Conversation</span>
+            <i className="fas fa-comment-dots" />
+            <span>
+              {chat.activeMessages.length === 0
+                ? "New conversation"
+                : "Active conversation"}
+            </span>
           </h2>
-          <span className="chat-subtitle">
-            {chat.activeMessages.length}{" "}
-            {chat.activeMessages.length === 1 ? "message" : "messages"}
-          </span>
+          {chat.activeMessages.length > 0 && (
+            <span className="chat-subtitle">
+              {chat.activeMessages.length}{" "}
+              {chat.activeMessages.length === 1 ? "message" : "messages"}
+            </span>
+          )}
         </div>
 
         <div className="chat-header-actions">
@@ -101,45 +107,46 @@ export function ChatPanel({ chat, onSpeak, sidebarOpen, onToggleSidebar }) {
             title="Clear messages in this conversation"
           >
             <i className="fas fa-eraser" />
-            <span>Clear Chat</span>
+            <span>Clear</span>
           </button>
         </div>
       </div>
 
-      {/* 2. Chat Offline Banner if backend offline */}
+      {/* ── Offline banner ── */}
       {!aiStatus.checking && !aiStatus.ready && (
         <div className="ai-status-banner error">
           <strong>
-            <i className="fas fa-exclamation-triangle" /> AI Assistant is
+            <i className="fas fa-exclamation-triangle" /> AI service is
             currently offline.
           </strong>
-          <div>
-            Please ensure the backend AI service is running and accessible.
-          </div>
+          <div>Ensure the backend service is running and accessible.</div>
         </div>
       )}
 
-      {/* 3. Messages Area - scrolls independently */}
+      {/* ── Messages area ── */}
       <div className="chat-messages" id="chatMessages">
         {chat.activeMessages.length === 0 ? (
           <div className="chat-empty-state">
-            <OrbitLogo className="empty-icon" />
-            <h3>Welcome to Orbit AI</h3>
-            <p>Intelligence Beyond Boundaries. How can I assist you today?</p>
-            <p>
-              Ask any question about programming, science, mathematics,
-              technology, writing, or reasoning. Responses are generated with
-              real-time streaming and syntax highlighting.
+            {/* 3D animated Orbit logo */}
+            <div className="orbit-logo-3d-wrapper" aria-hidden="true">
+              <OrbitLogo variant="3d" />
+            </div>
+
+            <h3 className="welcome-heading">Hello, I'm Orbit.</h3>
+            <p className="welcome-sub">
+              Your intelligent companion for ideas, learning, and productivity.
             </p>
-            <div className="prompt-suggestions">
+
+            <div className="prompt-suggestions" role="list">
               {SAMPLE_PROMPTS.map((item) => (
                 <button
                   key={item.label}
                   type="button"
                   className="prompt-chip"
+                  role="listitem"
                   onClick={() => chat.sendMessage(item.label)}
                 >
-                  <i className={`fas ${item.icon}`} />
+                  <i className={`fas ${item.icon}`} aria-hidden="true" />
                   <span>{item.label}</span>
                 </button>
               ))}
@@ -158,16 +165,17 @@ export function ChatPanel({ chat, onSpeak, sidebarOpen, onToggleSidebar }) {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* 4. Chat Input - pinned at bottom, always visible */}
+      {/* ── Composer ── */}
       <div className="chat-composer">
         <textarea
           id="chatInput"
           className="chat-textarea"
           rows={1}
-          placeholder="Ask anything..."
+          placeholder="Ask anything…"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
+          aria-label="Message input"
         />
 
         {chat.isStreaming ? (
@@ -176,6 +184,7 @@ export function ChatPanel({ chat, onSpeak, sidebarOpen, onToggleSidebar }) {
             id="stopGenerationBtn"
             className="chat-stop-btn"
             onClick={chat.stopGeneration}
+            aria-label="Stop generating"
           >
             <i className="fas fa-stop" />
             <span>Stop</span>
@@ -187,6 +196,7 @@ export function ChatPanel({ chat, onSpeak, sidebarOpen, onToggleSidebar }) {
             className="chat-send-btn"
             onClick={handleSubmit}
             disabled={!input.trim()}
+            aria-label="Send message"
           >
             <i className="fas fa-paper-plane" />
             <span>Send</span>
